@@ -14,13 +14,13 @@ export const useAIInsights = (): any => {
     setLoading(true);
 
     try {
-      const apiKey = "AIzaSyC7A97tChTr8bvuAV57_6HWkK8sg-k3YJU";
+      const apiKey = process.env.NEXT_PUBLIC_GROQ_API_KEY;
 
       if (!apiKey) {
         throw new Error("API key tapılmadı");
       }
 
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${apiKey}`;
+      const url = `https://api.groq.com/openai/v1/chat/completions`;
 
       const totalSpent: number = expenses.reduce(
         (sum: number, exp: any) => sum + exp.amount,
@@ -68,17 +68,12 @@ Cavabı Azərbaycan dilində, qısa və aydın yaz (maksimum 200 söz).
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Authorization: `Bearer ${apiKey}`, // ← bu yox idi
         },
         body: JSON.stringify({
-          contents: [
-            {
-              parts: [
-                {
-                  text: prompt,
-                },
-              ],
-            },
-          ],
+          model: "llama-3.3-70b-versatile",
+          messages: [{ role: "user", content: prompt }],
+          max_tokens: 1000,
         }),
       });
 
@@ -90,11 +85,7 @@ Cavabı Azərbaycan dilində, qısa və aydın yaz (maksimum 200 söz).
         throw new Error(`${data.error.message} (Code: ${data.error.code})`);
       }
 
-      if (!data.candidates || data.candidates.length === 0) {
-        throw new Error("AI cavab vermədi");
-      }
-
-      const text: string = data.candidates[0].content.parts[0].text;
+      const text: string = data.choices[0].message.content;
       setInsights(text);
     } catch (error: unknown) {
       console.error("AI Error:", error);

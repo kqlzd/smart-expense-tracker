@@ -1,3 +1,4 @@
+import { headers } from "../consts/consts";
 import { Expense } from "../types/models";
 
 export const exportToCSV = (expenses: Expense[]) => {
@@ -5,8 +6,6 @@ export const exportToCSV = (expenses: Expense[]) => {
     console.log("Xərc yoxdur!");
     return;
   }
-
-  const headers = ["ID", "Tarix", "Açıqlama", "Kateqoriya", "Məbləğ (₼)"];
 
   const rows = expenses.map((exp) => [
     exp.id,

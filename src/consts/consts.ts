@@ -9,6 +9,8 @@ export const CATEGORIES = [
 export const STORAGE_KEY = "expenses";
 export const GOALS_KEY = "goals";
 
+export const headers = ["ID", "Tarix", "Açıqlama", "Kateqoriya", "Məbləğ (₼)"];
+
 export const COLORS: readonly string[] = [
   "#14B8A6",
   "#8B5CF6",
@@ -27,3 +29,4 @@ export const navItems = [
   { label: "Hədəf", path: "/goals", emoji: "🎯" },
   { label: "CSV Export", path: "/csv", emoji: "📥" },
 ];
+
